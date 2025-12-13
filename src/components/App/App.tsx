@@ -12,13 +12,13 @@ import MovieModal from "../MovieModal/MovieModal";
 export default function App() {
   const [movies, setMovies] = useState<Movie[]>([]);
   const [selectedMovie, setSelectedMovie] = useState<Movie | null>(null);
-  const [load, setLoad] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(false);
 
   const handleSearch = async (query: string) => {
     setMovies([]);
     setError(false);
-    setLoad(true);
+    setIsLoading(true);
 
     try {
       const results = await fetchMovies(query);
@@ -29,7 +29,7 @@ export default function App() {
     } catch {
       setError(true);
     } finally {
-      setLoad(false);
+      setIsLoading(false);
     }
   };
 
@@ -37,9 +37,9 @@ export default function App() {
     <div className={css.app}>
       <Toaster position="top-center" />
       <SearchBar onSubmit={handleSearch} />
-      {load && <Loader />}
+      {isLoading && <Loader />}
       {error && <ErrorMessage />}
-      {!load && !error && (
+      {!isLoading && !error && (
         <MovieGrid movies={movies} onSelect={setSelectedMovie} />
       )}
       {selectedMovie && (
